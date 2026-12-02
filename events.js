@@ -204,7 +204,11 @@
     for (var k2 in THEMES) stage.classList.remove(THEMES[k2].cls);
     if (t) { stage.classList.add(t.cls); if (aware) aware.innerHTML = t.badge; }
   }
-  function render(events) {
+  var eventCount = 0, haveData = false;
+  function render(events, real) {
+    if (real) haveData = true;
+    eventCount = events.length;
+    if (typeof applyPromo === "function") applyPromo();
     var now = new Date();
     document.getElementById("month").textContent =
       new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "long" }).format(now);
@@ -214,7 +218,7 @@
     list.innerHTML = "";
     if (!events.length) {
       var m = MONTHS[+todayISO().slice(5, 7) - 1];
-      var t = ticket("New events coming soon", "Ask the front desk what's next", m, "Soon");
+      var t = ticket("New events coming soon", "Stay tuned for what's next", m, "Soon");
       t.className += " empty";
       list.appendChild(t);
       return;
@@ -245,19 +249,19 @@
   }
 
   function refresh() {
-    if (demo) { render(forThisStudio(demoEvents())); notice("Demo mode – sample events, not your sheet."); return; }
+    if (demo) { render(forThisStudio(demoEvents()), true); notice("Demo mode – sample events, not your sheet."); return; }
     var url = CFG.eventsCsvUrl;
     fetch(url + (url.indexOf("?") > -1 ? "&" : "?") + "cb=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("Sheet returned " + r.status); return r.text(); })
       .then(function (text) {
         lastAll = toEvents(parseCSV(text));
         save(lastAll);
-        render(forThisStudio(lastAll));
+        render(forThisStudio(lastAll), true);
         if (debug) notice("Loaded " + lastAll.length + " rows at " + new Date().toLocaleTimeString());
       })
       .catch(function (err) {
         // Keep showing the last good list rather than going blank
-        if (lastAll) render(forThisStudio(lastAll));
+        if (lastAll) render(forThisStudio(lastAll), true);
         if (debug) notice("Could not load the sheet: " + err.message);
       });
   }
@@ -294,8 +298,17 @@
     var slot = Math.floor(Date.now() / ((promoRot.slotSeconds || 20) * 1000));
     return slot % n !== mix(Math.floor(slot / n)) % n;
   }
+  // No upcoming events for this studio? The board steps aside instead of showing "coming soon":
+  //   1st choice: the live promo, full time (no events turns)
+  //   2nd choice: the studio's Welcome slide ("welcome" in promos.json)
+  // Preview with &noevents (pretends the sheet is empty).
+  var welcomeShown = "", welcomeReady = false;
   function applyPromo() {
-    document.getElementById("promo").className = (promoLive && promoReady && promoTurn()) ? "on" : "";
+    var empty = haveData && (eventCount === 0 || params.has("noevents"));
+    var promoOn = promoLive && promoReady && (empty || promoTurn());
+    var welcomeOn = !promoOn && empty && welcomeReady;
+    document.getElementById("promo").className = promoOn ? "on" : "";
+    document.getElementById("welcome").className = welcomeOn ? "on" : "";
   }
   function checkPromo() {
     var day = params.get("promodate") || todayISO();
@@ -306,6 +319,12 @@
           .filter(function (p) { return p.start <= day && day <= p.end && promoApplies(p); })
           .sort(function (a, b) { return a.start < b.start ? 1 : -1; })[0];
         promoRot = cfg.rotation || null;
+        var w = (cfg.welcome || {})[slug] || "";
+        if (w !== welcomeShown) {
+          var wimg = document.getElementById("welcomeImg");
+          welcomeShown = w; welcomeReady = false;
+          if (w) { wimg.onload = function () { welcomeReady = true; applyPromo(); }; wimg.src = "./" + w; }
+        }
         promoLive = !!live;
         if (live && promoShown !== live.image) {
           var img = document.getElementById("promoImg");
@@ -331,11 +350,11 @@
   }
   checkPromo(); setInterval(checkPromo, 5 * 60000);
   lastAll = load();
-  if (lastAll) render(forThisStudio(lastAll)); else render([]);
+  if (lastAll) render(forThisStudio(lastAll), true); else render([]);
   if (demo || CFG.eventsCsvUrl) refresh();
   setInterval(function () { if (demo || CFG.eventsCsvUrl) refresh(); }, (CFG.refreshMinutes || 5) * 60000);
   // Re-check the date every 10 minutes so past events drop off right after midnight even if the sheet is unreachable
-  setInterval(function () { if (lastAll && !demo) render(forThisStudio(lastAll)); }, 10 * 60000);
+  setInterval(function () { if (lastAll && !demo) render(forThisStudio(lastAll), true); }, 10 * 60000);
   // Check for site updates every 10 minutes. When version.txt changes,
   // reload with a fresh URL so the TV can't keep serving a cached copy.
   var loadedVersion = null;
