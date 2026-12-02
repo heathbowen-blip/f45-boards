@@ -3,6 +3,18 @@
     "slotSeconds": 20,
     "eventsEvery": 4
   },
+  "welcome": {
+    "uptown-phoenix": "https://lh3.googleusercontent.com/d/18ET7rsr_SR8b0pXGCQTeeJwWxCQtOovP=w1920",
+    "santan-village": "https://lh3.googleusercontent.com/d/1mPN-KsjzTPtM4ng5JIBJHixOVbTJQDF5=w1920",
+    "chandler-north": "https://lh3.googleusercontent.com/d/1OrnkdTi8hgZr0vlIklM85_7s-XrDiNoG=w1920",
+    "pecans-queen-creek": "https://lh3.googleusercontent.com/d/17XUgEee3acI_NAaWYctC-grq035_acfz=w1920",
+    "belmar": "https://lh3.googleusercontent.com/d/1Eu8EE4RCXjNE6-KQa3lcoePWxMm5ve3J=w1920",
+    "golden-triangle": "https://lh3.googleusercontent.com/d/1fPYB_CuTV-0BvlIe1Eoj1PbkrToiuEDT=w1920",
+    "north-thornton": "https://lh3.googleusercontent.com/d/1pf-tI5v3jXorAa6D_HAO5I9dXYQ1gjJr=w1920",
+    "parker": "https://lh3.googleusercontent.com/d/1LNOtk6iPPrDkiVr4QLeUU6EsTLJQlIAC=w1920",
+    "uptown-denver": "https://lh3.googleusercontent.com/d/12-FUhcxRSh_W7aNeVuzwUXBHUV7KaNQW=w1920",
+    "west-highland": "https://lh3.googleusercontent.com/d/1880urv6JcmWUD9FL657Zku-9VaeM04w4=w1920"
+  },
   "promos": [
     {
       "name": "Friendsgiving Free Week 2026 - Chandler North",
