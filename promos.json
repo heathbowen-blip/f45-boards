@@ -3,6 +3,18 @@
     "slotSeconds": 20,
     "eventsEvery": 4
   },
+  "welcome": {
+    "uptown-phoenix": "welcome/uptown-phoenix.jpg",
+    "santan-village": "welcome/santan-village.jpg",
+    "chandler-north": "welcome/chandler-north.jpg",
+    "pecans-queen-creek": "welcome/pecans-queen-creek.jpg",
+    "belmar": "welcome/belmar.jpg",
+    "golden-triangle": "welcome/golden-triangle.jpg",
+    "north-thornton": "welcome/north-thornton.jpg",
+    "parker": "welcome/parker.jpg",
+    "uptown-denver": "welcome/uptown-denver.jpg",
+    "west-highland": "welcome/west-highland.jpg"
+  },
   "promos": [
     {
       "name": "Friendsgiving Free Week 2026 - Chandler North",
