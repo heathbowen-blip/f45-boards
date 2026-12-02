@@ -4,16 +4,16 @@
     "eventsEvery": 4
   },
   "welcome": {
-    "uptown-phoenix": "welcome/uptown-phoenix.jpg",
-    "santan-village": "welcome/santan-village.jpg",
-    "chandler-north": "welcome/chandler-north.jpg",
-    "pecans-queen-creek": "welcome/pecans-queen-creek.jpg",
-    "belmar": "welcome/belmar.jpg",
-    "golden-triangle": "welcome/golden-triangle.jpg",
-    "north-thornton": "welcome/north-thornton.jpg",
-    "parker": "welcome/parker.jpg",
-    "uptown-denver": "welcome/uptown-denver.jpg",
-    "west-highland": "welcome/west-highland.jpg"
+    "uptown-phoenix": "https://lh3.googleusercontent.com/d/1tgEtbKYQ66aaxwgtlkoNXrEP_Dehc8ff=w1920",
+    "santan-village": "https://lh3.googleusercontent.com/d/1MQZtMpaNvfmw0pxyhzVnjeoMjZio9cUK=w1920",
+    "chandler-north": "https://lh3.googleusercontent.com/d/1WUXgj53F-uw0mqJDKR6l23VQ0VGTLGAV=w1920",
+    "pecans-queen-creek": "https://lh3.googleusercontent.com/d/1SC4LCl3FNWv2HUIctvmtjRK1nKZyBCXj=w1920",
+    "belmar": "https://lh3.googleusercontent.com/d/1v607kcPt34AYP9gpITQpQ1-PDLwGThsR=w1920",
+    "golden-triangle": "https://lh3.googleusercontent.com/d/1j5tpl8-qao8jSj1rvzd6eWa02RMw63AT=w1920",
+    "north-thornton": "https://lh3.googleusercontent.com/d/17YIRJyloFhYXSacckRXE8RXO4Db530hw=w1920",
+    "parker": "https://lh3.googleusercontent.com/d/1Izno-1vlPH0wEHXi484YLIrZ0C70J6LN=w1920",
+    "uptown-denver": "https://lh3.googleusercontent.com/d/1tWgVq76nlbRwm_LKs32v8qPUxgHa9HmU=w1920",
+    "west-highland": "https://lh3.googleusercontent.com/d/1oFfSF2xabC4-PdkLyNSqrnYfzm1T_wO7=w1920"
   },
   "promos": [
     {

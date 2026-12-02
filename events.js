@@ -323,7 +323,7 @@
         if (w !== welcomeShown) {
           var wimg = document.getElementById("welcomeImg");
           welcomeShown = w; welcomeReady = false;
-          if (w) { wimg.onload = function () { welcomeReady = true; applyPromo(); }; wimg.src = "./" + w; }
+          if (w) { wimg.onload = function () { welcomeReady = true; applyPromo(); }; wimg.src = /^https?:/.test(w) ? w : "./" + w; }
         }
         promoLive = !!live;
         if (live && promoShown !== live.image) {
